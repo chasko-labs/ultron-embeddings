@@ -77,13 +77,13 @@ the same in every repo, for people and agents:
 
 ## commands for this repo
 
-- deploy step in the README, run it only when the task says deploy: `cargo build --release` (README.md:87)
+- may change a live system, documented in the README; run it only when the task asks for that change: `cargo build --release` (README.md:87)
 - documented in the README, run it when the task needs it: `cargo run -p marvel_client -- --character "Ultron" --modified-since 2020-01-01` (README.md:90)
 - documented in the README, run it when the task needs it: `cargo run -p derive   -- --in raw/     --out derived/` (README.md:91)
 - documented in the README, run it when the task needs it: `cargo run -p chunker  -- --in derived/ --out chunks/` (README.md:92)
 - documented in the README, run it when the task needs it: `cargo run -p embedder -- --in chunks/  --out embeddings/` (README.md:93)
-- deploy step in the README, run it only when the task says deploy: `cargo lambda build -p lambda_retrieve --release --arm64` (README.md:96)
-- in `infra/cdk/`, deploy step in the README, run it only when the task says deploy: `npm i && cdk deploy` (README.md:97)
+- may change a live system, documented in the README; run it only when the task asks for that change: `cargo lambda build -p lambda_retrieve --release --arm64` (README.md:96)
+- in `infra/cdk/`, may change a live system, documented in the README; run it only when the task asks for that change: `npm i && cdk deploy` (README.md:97)
 - the README and other docs in this repo may name more commands than this list. read the section that matches the task before running one
 - where this repo's README, AGENTS.md or other docs set a stricter rule (a human approval before merge, a release step, a protected file), that rule wins over this file
 
