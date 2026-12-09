@@ -1,42 +1,44 @@
 # Ultron Embeddings Project
 
+Contributor rules and the command list: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Build Marvel-sourced knowledge around **Ultron** structured in a way that enables GenAI training, teaching essential concepts of data retrieval by introducing APIs as well as all the steps necessary to take existing data and use it in GenAI Large Language Model development. The goal is to prove retrieval + generation flows,
 query Marvel data safely and with respect to the intellectual property of The Mouse, and demonstrate the Ultron personality as a custom
 training proof.
 
 ```txt
-                                     `$/              
-           __                        O$               
-       _.-"  )                        $'              
-    .-"`. .-":        o      ___     ($o              
- .-".-  .'   ;      ,st+.  .' , \    ($               
-:_..-+""    :       T   "^T==^;\;;-._ $\              
-   """"-,   ;       '    /  `-:-// / )$/              
-        :   ;           /   /  :/ / /dP               
-        :   :          /   :    )^-:_.l               
+                                     `$/
+           __                        O$
+       _.-"  )                        $'
+    .-"`. .-":        o      ___     ($o
+ .-".-  .'   ;      ,st+.  .' , \    ($
+:_..-+""    :       T   "^T==^;\;;-._ $\
+   """"-,   ;       '    /  `-:-// / )$/
+        :   ;           /   /  :/ / /dP
+        :   :          /   :    )^-:_.l
         ;    ;        /    ;    `.___, \           .-,
        :     :       :  /  ;.-"""   \   \"""-,    /  ;
-       ;   :  ;      ; :   :         \   \    \ .'  / 
-       ;   ;  :      ;   _.:          ;   \  .-"   /l 
-       ;.__L_.:   .-";  :  ;          :_   \/ .-" / ; 
-       :      ;.-"   :  ; :        _  : \  / /  .' /  
-        ;            ;  ;  ;   _.-" "-.\ :/   .'  :   
-        :            ;  ;  :.-j-,      `;:_.+'    ;   
-        ;           _;  :  :.'  ;      / : /     :    
-        '-._..__.--"/   :  :   /      /  ;/      ;    
-                   :    ;  ;  /      ,  //      :     
-                   ;    ; / .'( ,    ; ::\     .:     
-                   :    :  / .-dP-'  ;-'; `---' :     
-                    `.   "" ' s")  .'  /        '     
-                      \           /;  :       .'      
-                    _  "-, ;       '.  \    .'        
-                   / "-.'  :    .--.___.`--'          
-                  /      . :  .'                      
-                  )_..._  \  :                     
-                 : \    '. ; ;                        
-                 ;  \    ;   :                        
-                 :   \  /    ;                        
-                  \   )/    /                         
+       ;   :  ;      ; :   :         \   \    \ .'  /
+       ;   ;  :      ;   _.:          ;   \  .-"   /l
+       ;.__L_.:   .-";  :  ;          :_   \/ .-" / ;
+       :      ;.-"   :  ; :        _  : \  / /  .' /
+        ;            ;  ;  ;   _.-" "-.\ :/   .'  :
+        :            ;  ;  :.-j-,      `;:_.+'    ;
+        ;           _;  :  :.'  ;      / : /     :
+        '-._..__.--"/   :  :   /      /  ;/      ;
+                   :    ;  ;  /      ,  //      :
+                   ;    ; / .'( ,    ; ::\     .:
+                   :    :  / .-dP-'  ;-'; `---' :
+                    `.   "" ' s")  .'  /        '
+                      \           /;  :       .'
+                    _  "-, ;       '.  \    .'
+                   / "-.'  :    .--.___.`--'
+                  /      . :  .'
+                  )_..._  \  :
+                 : \    '. ; ;
+                 ;  \    ;   :
+                 :   \  /    ;
+                  \   )/    /
                    `-.___.-'
 
 ```
@@ -57,12 +59,12 @@ All Marvel data provided by Marvel. © 2025 MARVEL
 
 ## Steps to create agentic ai interaction trained from Marvel API
 
-- **Ingest + shape** Ultron’s neighborhood from the Marvel API  
-- **Chunk + embed** text into vectors (Candle in Rust, ARM64)  
-- **Store** vectors + metadata in S3; sessions in DynamoDB  
-- **Retrieve fast** with a Rust Lambda over S3 vectors  
-- **Orchestrate** with LangGraph (LangChain) on Python Lambda: query analysis, prompt assembly, tool calls, streaming, evaluation  
-- **Generate** with Bedrock AgentCore or a local `llama.cpp` Lambda  
+- **Ingest + shape** Ultron’s neighborhood from the Marvel API
+- **Chunk + embed** text into vectors (Candle in Rust, ARM64)
+- **Store** vectors + metadata in S3; sessions in DynamoDB
+- **Retrieve fast** with a Rust Lambda over S3 vectors
+- **Orchestrate** with LangGraph (LangChain) on Python Lambda: query analysis, prompt assembly, tool calls, streaming, evaluation
+- **Generate** with Bedrock AgentCore or a local `llama.cpp` Lambda
 
 Rust keeps the hot path lean. LangGraph provides the control plane.
 
@@ -104,7 +106,10 @@ Expected JSON (trimmed):
 {
   "query": "Who created Ultron?",
   "results": [
-    {"snippet": "Ultron was created by Dr. Hank Pym...", "urls": ["https://marvel.com/characters/1009685/ultron"]}
+    {
+      "snippet": "Ultron was created by Dr. Hank Pym...",
+      "urls": ["https://marvel.com/characters/1009685/ultron"]
+    }
   ],
   "mode": "rag",
   "attribution": "Data provided by Marvel. © 2025 MARVEL"
@@ -118,12 +123,12 @@ budget (3,000 req/day). See [`docs/marvel-api.md`](./docs/marvel-api.md).
 
 ## Architecture in 7 lines
 
-1. **Ingest** → Marvel API (Ultron fan-in) → raw [JSON Lines (JSONL)](https://jsonlines.org) in S3  
-2. **Normalize** → canonical entities (characters/comics/series/events)  
-3. **Derive** → short notes + relation hints with links back to Marvel  
-4. **Chunk** → ~280 chars / 40 overlap, sentence-aware  
-5. **Embed** → Candle (Rust ML), small model, quantized  
-6. **Store** → vectors + metadata in S3; sessions in DynamoDB  
+1. **Ingest** → Marvel API (Ultron fan-in) → raw [JSON Lines (JSONL)](https://jsonlines.org) in S3
+2. **Normalize** → canonical entities (characters/comics/series/events)
+3. **Derive** → short notes + relation hints with links back to Marvel
+4. **Chunk** → ~280 chars / 40 overlap, sentence-aware
+5. **Embed** → Candle (Rust ML), small model, quantized
+6. **Store** → vectors + metadata in S3; sessions in DynamoDB
 7. **Retrieve + Generate** → [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) → LangGraph Lambda → Rust Lambda (retrieve) → Bedrock AgentCore/llama.cpp (generate)
 
 ---
@@ -153,12 +158,12 @@ ultron-embeddings/
 
 LangGraph runs as the **control plane Lambda**:
 
-- **Query analysis** — rewrites user text, attaches filters (e.g. series, era)  
-- **Retriever tool** — calls Rust `/retrieve` Lambda for top-k chunks  
-- **Prompt assembly** — wraps snippets in Ultron-style system prompt with Marvel links  
-- **Generation** — routes to Bedrock AgentCore or `llama.cpp` Lambda depending on mode  
-- **Streaming** — tokens stream back to the client via API Gateway  
-- **Evaluation** — every request traced in LangSmith for debugging and quality  
+- **Query analysis** — rewrites user text, attaches filters (e.g. series, era)
+- **Retriever tool** — calls Rust `/retrieve` Lambda for top-k chunks
+- **Prompt assembly** — wraps snippets in Ultron-style system prompt with Marvel links
+- **Generation** — routes to Bedrock AgentCore or `llama.cpp` Lambda depending on mode
+- **Streaming** — tokens stream back to the client via API Gateway
+- **Evaluation** — every request traced in LangSmith for debugging and quality
 
 This keeps the data plane (Rust) fast, while orchestration (Python) remains flexible.
 
@@ -166,11 +171,11 @@ This keeps the data plane (Rust) fast, while orchestration (Python) remains flex
 
 ## S3 and metadata
 
-- **System metadata**: size, last-modified, storage class, ETag (S3-controlled)  
-- **User metadata**: `x-amz-meta-*` pairs set at upload (immutable)  
-- **Rich fields**: stored in JSONL records alongside objects  
-- **Delta syncs**: rely on `ETag` and `Last-Modified`; retry with `If-Modified-Since`  
-- **Discovery**: AWS S3 Metadata tables (Iceberg) can accelerate estate-wide queries, but this repo treats S3 layout as the source of truth  
+- **System metadata**: size, last-modified, storage class, ETag (S3-controlled)
+- **User metadata**: `x-amz-meta-*` pairs set at upload (immutable)
+- **Rich fields**: stored in JSONL records alongside objects
+- **Delta syncs**: rely on `ETag` and `Last-Modified`; retry with `If-Modified-Since`
+- **Discovery**: AWS S3 Metadata tables (Iceberg) can accelerate estate-wide queries, but this repo treats S3 layout as the source of truth
 
 Details: [`docs/state-and-storage.md`](./docs/state-and-storage.md)
 
@@ -180,17 +185,17 @@ Details: [`docs/state-and-storage.md`](./docs/state-and-storage.md)
 
 Find deep dives in `/docs`.
 
-- **CONTRIBUTORS.md** — How we work: [Pull Request (PR) checklist](https://docs.github.com/en/pull-requests), style, tests  
-- **mcp.md** — VS Code + Copilot MCP setup  
-- **ingest.md** — Marvel ingestion, retries, ETag cache  
-- **derive.md** — Data normalization and transformation  
-- **chunk.md** — Chunking strategy  
-- **embed.md** — Candle embeddings, quantization, eval  
-- **retrieve.md** — Rust retriever contract  
-- **state-and-storage.md** — Vector index format, DynamoDB sessions  
-- **orchestrator.md** — LangGraph nodes, tools, streaming, LangSmith  
-- **marvel-api.md** — Marvel API integration details  
-- **settings.md** — Environment variables, overrides  
+- **CONTRIBUTORS.md** — How we work: [Pull Request (PR) checklist](https://docs.github.com/en/pull-requests), style, tests
+- **mcp.md** — VS Code + Copilot MCP setup
+- **ingest.md** — Marvel ingestion, retries, ETag cache
+- **derive.md** — Data normalization and transformation
+- **chunk.md** — Chunking strategy
+- **embed.md** — Candle embeddings, quantization, eval
+- **retrieve.md** — Rust retriever contract
+- **state-and-storage.md** — Vector index format, DynamoDB sessions
+- **orchestrator.md** — LangGraph nodes, tools, streaming, LangSmith
+- **marvel-api.md** — Marvel API integration details
+- **settings.md** — Environment variables, overrides
 
 See also `infra/README.md` for CDK insights.
 
@@ -198,15 +203,15 @@ See also `infra/README.md` for CDK insights.
 
 ## Project guidelines
 
-- Heavy binaries live in **Lambda Layers** (Candle, `llama.cpp`)  
-- Models stored in **S3**, copied to `/tmp` on cold start  
+- Heavy binaries live in **Lambda Layers** (Candle, `llama.cpp`)
+- Models stored in **S3**, copied to `/tmp` on cold start
 
 ---
 
 ## License
 
-- **Code & derived text:** MIT Open  
-- **Marvel data/images:** follow Marvel’s Terms of Use. Always attribute  
+- **Code & derived text:** MIT Open
+- **Marvel data/images:** follow Marvel’s Terms of Use. Always attribute
 
 > “Change is the essential process of all existence.” — Ultron
 
